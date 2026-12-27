@@ -110,6 +110,11 @@
                     Jurnal PDF
                 </button>
 
+                <button onclick="handleMenuClick('jurnalKelasPdf')" id="btn-jurnalKelasPdf" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors hover:bg-purple-600 text-blue-100 hover:text-white text-left group">
+                    <i data-lucide="file-down" width="18" class="group-hover:text-white"></i>
+                    Jurnal Kelas PDF
+                </button>
+
                 <!-- Group WA -->
                 <button onclick="handleMenuClick('groupWA')" id="btn-groupWA" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors hover:bg-emerald-600 text-blue-100 hover:text-white text-left group">
                     <i data-lucide="message-circle" width="18" class="group-hover:text-white"></i>
@@ -228,6 +233,7 @@
             'checkPresensi': { title: "Presensi Kelas", color: "teal", key: "linkPresensi", type: 'attendance' },
             'rekapPresensi': { title: "Rekap Presensi", color: "teal", key: "linkRekapPresensi", type: 'static' },
             'jurnalPdf': { title: "Jurnal PDF", color: "orange", key: "linkJurnalPdf", type: 'static' },
+            'jurnalKelasPdf': { title: "Jurnal Kelas PDF", color: "purple", key: "linkJurnalKelasPdf", type: 'static' },
             'groupWA': { title: "Group WA", color: "emerald", key: "linkGroupWA", type: 'wa' },
             'broadcastWA': { title: "Broadcast WA", color: "emerald", key: "linkBroadcastWA", type: 'static' },
             'dataSiswa': { title: "Data Siswa", color: "cyan", key: "linkDataSiswa", type: 'static' },
@@ -381,6 +387,10 @@
                     linkJurnalPdf: "https://wartam-mjng.github.io/jurnal-pdf/" 
                 };
                 state.view = 'action';
+            } else if (type === 'jurnalKelasPdf') {
+                state.actionType = 'jurnalKelasPdf';
+                state.selectedItem = { name: "Jurnal Kelas PDF", linkJurnalKelasPdf: "https://wartam-mjng.github.io/jurnal-kelas-pdf/" };
+                state.view = 'action';
             } else if (type === 'broadcastWA') {
                 state.actionType = 'broadcastWA';
                 state.selectedItem = { 
@@ -396,7 +406,7 @@
         }
 
         function handleBackToList() {
-            if(state.actionType === 'input' || state.actionType === 'dataSiswa' || state.actionType === 'asesmen' || state.actionType === 'broadcastWA' || state.actionType === 'rekapPresensi' || state.actionType === 'jurnalPdf') {
+            if(state.actionType === 'input' || state.actionType === 'dataSiswa' || state.actionType === 'asesmen' || state.actionType === 'broadcastWA' || state.actionType === 'rekapPresensi' || state.actionType === 'jurnalPdf' || state.actionType === 'jurnalKelasPdf') {
                 state.view = 'dashboard';
                 state.actionType = null;
             } else {
@@ -482,6 +492,7 @@
                             ${renderDashboardButton('checkPresensi', 'Presensi', 'teal', 'Presensi Kelas', 'Data kehadiran')}
                             ${renderDashboardButton('rekapPresensi', 'Rekap', 'teal', 'Rekap Presensi', 'Rekap kehadiran')}
                             ${renderDashboardButton('jurnalPdf', 'PDF', 'orange', 'Jurnal PDF', 'Cetak jurnal mengajar')}
+                            ${renderDashboardButton('jurnalKelasPdf', 'PDF', 'purple', 'Jurnal Kelas PDF', 'Cetak jurnal kelas')}
                             ${renderDashboardButton('groupWA', 'WA', 'emerald', 'Group WA', 'Komunikasi kelas')}
                             ${renderDashboardButton('broadcastWA', 'Pesan', 'emerald', 'Broadcast WA', 'Kirim pesan massal')}
                             ${renderDashboardButton('input', 'Nilai', 'green', 'Input Nilai', 'Form input')}
@@ -504,6 +515,7 @@
             if(id === 'checkPresensi') icon = 'user-check';
             if(id === 'rekapPresensi') icon = 'clipboard-check';
             if(id === 'jurnalPdf') icon = 'file-down';
+            if(id === 'jurnalKelasPdf') icon = 'file-down';
             if(id === 'groupWA') icon = 'message-circle';
             if(id === 'broadcastWA') icon = 'send';
             if(id === 'dataSiswa') icon = 'graduation-cap';
