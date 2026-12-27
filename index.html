@@ -105,6 +105,11 @@
                     Rekap Presensi
                 </button>
 
+                <button onclick="handleMenuClick('jurnalPdf')" id="btn-jurnalPdf" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors hover:bg-orange-600 text-blue-100 hover:text-white text-left group">
+                    <i data-lucide="file-down" width="18" class="group-hover:text-white"></i>
+                    Jurnal PDF
+                </button>
+
                 <!-- Group WA -->
                 <button onclick="handleMenuClick('groupWA')" id="btn-groupWA" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors hover:bg-emerald-600 text-blue-100 hover:text-white text-left group">
                     <i data-lucide="message-circle" width="18" class="group-hover:text-white"></i>
@@ -222,6 +227,7 @@
             
             'checkPresensi': { title: "Presensi Kelas", color: "teal", key: "linkPresensi", type: 'attendance' },
             'rekapPresensi': { title: "Rekap Presensi", color: "teal", key: "linkRekapPresensi", type: 'static' },
+            'jurnalPdf': { title: "Jurnal PDF", color: "orange", key: "linkJurnalPdf", type: 'static' },
             'groupWA': { title: "Group WA", color: "emerald", key: "linkGroupWA", type: 'wa' },
             'broadcastWA': { title: "Broadcast WA", color: "emerald", key: "linkBroadcastWA", type: 'static' },
             'dataSiswa': { title: "Data Siswa", color: "cyan", key: "linkDataSiswa", type: 'static' },
@@ -368,6 +374,13 @@
                     linkRekapPresensi: "https://wartam-mjng.github.io/rekap-absen/" 
                 };
                 state.view = 'action';
+            } else if (type === 'jurnalPdf') {
+                state.actionType = 'jurnalPdf';
+                state.selectedItem = { 
+                    name: "Jurnal Mengajar PDF", 
+                    linkJurnalPdf: "https://wartam-mjng.github.io/jurnal-pdf/" 
+                };
+                state.view = 'action';
             } else if (type === 'broadcastWA') {
                 state.actionType = 'broadcastWA';
                 state.selectedItem = { 
@@ -383,7 +396,7 @@
         }
 
         function handleBackToList() {
-            if(state.actionType === 'input' || state.actionType === 'dataSiswa' || state.actionType === 'asesmen' || state.actionType === 'broadcastWA' || state.actionType === 'rekapPresensi') {
+            if(state.actionType === 'input' || state.actionType === 'dataSiswa' || state.actionType === 'asesmen' || state.actionType === 'broadcastWA' || state.actionType === 'rekapPresensi' || state.actionType === 'jurnalPdf') {
                 state.view = 'dashboard';
                 state.actionType = null;
             } else {
@@ -468,6 +481,7 @@
                             
                             ${renderDashboardButton('checkPresensi', 'Presensi', 'teal', 'Presensi Kelas', 'Data kehadiran')}
                             ${renderDashboardButton('rekapPresensi', 'Rekap', 'teal', 'Rekap Presensi', 'Rekap kehadiran')}
+                            ${renderDashboardButton('jurnalPdf', 'PDF', 'orange', 'Jurnal PDF', 'Cetak jurnal mengajar')}
                             ${renderDashboardButton('groupWA', 'WA', 'emerald', 'Group WA', 'Komunikasi kelas')}
                             ${renderDashboardButton('broadcastWA', 'Pesan', 'emerald', 'Broadcast WA', 'Kirim pesan massal')}
                             ${renderDashboardButton('input', 'Nilai', 'green', 'Input Nilai', 'Form input')}
@@ -489,6 +503,7 @@
             if(id === 'administrasiWali') icon = 'user-cog';
             if(id === 'checkPresensi') icon = 'user-check';
             if(id === 'rekapPresensi') icon = 'clipboard-check';
+            if(id === 'jurnalPdf') icon = 'file-down';
             if(id === 'groupWA') icon = 'message-circle';
             if(id === 'broadcastWA') icon = 'send';
             if(id === 'dataSiswa') icon = 'graduation-cap';
